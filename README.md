@@ -1,4 +1,4 @@
-# fricom
+# fri-skill
 
 UI/UX 디자인과 프론트엔드 작업을 위한 Claude Code 스킬 묶음.
 
@@ -21,22 +21,22 @@ UI/UX 디자인과 프론트엔드 작업을 위한 Claude Code 스킬 묶음.
 ## 설치
 
 ```
-/plugin marketplace add fricom/frisk
-/plugin install fricom@fricom
+/plugin marketplace add fricom/fri-skill
+/plugin install friskill@friskill
 ```
 
 로컬에서 쓸 때는 이 저장소 경로를 마켓플레이스로 등록한다.
 
 ```
-/plugin marketplace add /path/to/frisk
+/plugin marketplace add /path/to/fri-skill
 ```
 
 ## 호출
 
 ```
-/fricom:design            /fricom:design-md
-/fricom:figma-sot-check   /fricom:dialog-motion
-/fricom:emoji-guard       /fricom:emoji-stripper
+/friskill:design            /friskill:design-md
+/friskill:figma-sot-check   /friskill:dialog-motion
+/friskill:emoji-guard       /friskill:emoji-stripper
 ```
 
 슬래시 없이 자연어로도 시동된다. 각 `SKILL.md` 의 `description` 에 트리거 문구가 들어 있다 — "토큰 검수해줘", "모달 애니메이션", "이모티콘" 등.
