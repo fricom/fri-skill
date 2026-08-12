@@ -1,0 +1,16 @@
+{
+  "name": "fricom",
+  "owner": {
+    "name": "60hertz",
+    "email": "xems_ai@60hz.io"
+  },
+  "plugins": [
+    {
+      "name": "fricom",
+      "source": "./plugins/fricom",
+      "description": "UI/UX 디자인과 프론트엔드 작업을 위한 스킬 묶음. 디자인 스펙 작성, 디자인 토큰 검수(DESIGN.md·Figma SoT 대조), 다이얼로그 모션, 이모지 차단·제거.",
+      "version": "0.1.0",
+      "category": "design"
+    }
+  ]
+}

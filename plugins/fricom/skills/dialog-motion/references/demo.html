@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dialog-motion 레퍼런스 데모</title>
+<style>
+  :root {
+    --motion-enter: 220ms;
+    --motion-exit: 150ms;
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --motion-rise: 8px;
+    --motion-scale: 0.96;
+  }
+
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 12px;
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    background: #f6f6f7; color: #18181b;
+  }
+  button {
+    font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid #d4d4d8;
+    background: #fff; cursor: pointer;
+  }
+  button:hover { background: #fafafa; }
+
+  /* --- 여기부터가 레시피 --- */
+  dialog {
+    border: none; border-radius: 14px; padding: 24px; min-width: 300px;
+    box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.3);
+
+    opacity: 0;
+    transform: translateY(var(--motion-rise)) scale(var(--motion-scale));
+    transition:
+      opacity   var(--motion-exit) var(--ease-exit),
+      transform var(--motion-exit) var(--ease-exit),
+      overlay   var(--motion-exit) var(--ease-exit) allow-discrete,
+      display   var(--motion-exit) var(--ease-exit) allow-discrete;
+  }
+  dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-duration: var(--motion-enter);
+    transition-timing-function: var(--ease-enter);
+  }
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(var(--motion-rise)) scale(var(--motion-scale));
+    }
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background var(--motion-exit) var(--ease-exit),
+      overlay    var(--motion-exit) var(--ease-exit) allow-discrete,
+      display    var(--motion-exit) var(--ease-exit) allow-discrete;
+  }
+  dialog[open]::backdrop {
+    background: rgb(0 0 0 / 0.45);
+    transition-duration: var(--motion-enter);
+  }
+  @starting-style {
+    dialog[open]::backdrop { background: rgb(0 0 0 / 0); }
+  }
+
+  html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog, dialog::backdrop {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+    }
+  }
+  /* --- 레시피 끝 --- */
+
+  h2 { margin: 0 0 8px; font-size: 17px; }
+  p  { margin: 0 0 20px; color: #52525b; }
+  .row { display: flex; gap: 8px; justify-content: flex-end; }
+  .danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .danger:hover { background: #b91c1c; }
+</style>
+</head>
+<body>
+  <button id="open">다이얼로그 열기</button>
+  <small style="color:#71717a">열기·닫기 양방향 모션이 CSS만으로 동작합니다</small>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <h2 id="dlg-title">삭제하시겠습니까</h2>
+    <p>이 작업은 되돌릴 수 없습니다.</p>
+    <div class="row">
+      <button id="cancel">취소</button>
+      <button class="danger" id="confirm">삭제</button>
+    </div>
+  </dialog>
+
+<script>
+  const dlg = document.getElementById("dlg");
+  document.getElementById("open").onclick   = () => dlg.showModal();
+  document.getElementById("cancel").onclick = () => dlg.close();
+  document.getElementById("confirm").onclick = () => dlg.close();
+</script>
+</body>
+</html>
