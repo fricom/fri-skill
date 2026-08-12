@@ -21,14 +21,14 @@ UI/UX 디자인과 프론트엔드 작업을 위한 Claude Code 스킬 묶음.
 ## 설치
 
 ```
-/plugin marketplace add <owner>/fricom
+/plugin marketplace add fricom/frisk
 /plugin install fricom@fricom
 ```
 
 로컬에서 쓸 때는 이 저장소 경로를 마켓플레이스로 등록한다.
 
 ```
-/plugin marketplace add /path/to/fricom
+/plugin marketplace add /path/to/frisk
 ```
 
 ## 호출
