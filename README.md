@@ -1,10 +1,53 @@
 # fri-skill
 
-UI/UX 디자인과 프론트엔드 작업을 위한 Claude Code 스킬 묶음.
+UI/UX 디자인과 프론트엔드 작업을 위한 Codex·Claude Code 스킬 묶음. 총 31개.
 
-절차보다 **판단 기준과 함정**에 무게를 둔다. 무엇을 하는지는 스크립트가 알고, 문서는 어디서 틀리기 쉬운지를 담는다.
+## 다른 컴퓨터에서 설치
 
-## 스킬 6개
+Python 3.9+와 Git이 필요하다. 저장소에 고정된 원본이 들어 있으므로 설치 시 외부 스킬을 다시 다운로드하지 않는다.
+
+```bash
+git clone https://github.com/fricom/fri-skill.git
+cd fri-skill
+python3 scripts/install.py
+```
+
+기본 경로는 `~/.codex/skills`이며 `CODEX_HOME`도 따른다. 설치 후 새 Codex 세션에서 사용한다. 바뀌는 기존 파일은 `~/.codex/fri-skill-backups/`에 백업하고, 같은 파일은 건드리지 않는다. 저장소에 없는 기존 스킬은 유지한다. 다른 경로는 `--target /path/to/skills`로 지정한다.
+
+업데이트와 설치 내용 검증:
+
+```bash
+git pull --ff-only
+python3 scripts/install.py
+python3 scripts/install.py --check
+```
+
+Motiscope 실행 도구도 `~/.codex/fri-skill-tools/motiscope`에 설치된다. 셸에서 사용하려면 `export PATH="$HOME/.codex/bin:$PATH"`를 적용한다. 영상 분석에는 `ffmpeg`와 `ffprobe`가 필요하다(macOS: `brew install ffmpeg`, Debian/Ubuntu: `sudo apt install ffmpeg`). 설치 스크립트는 시스템 패키지나 셸 설정을 자동 변경하지 않는다.
+
+Motion 기본 지침은 서버 없이 사용할 수 있다. 실시간 검색은 [공식 AI Kit 설치 안내](https://motion.dev/docs/ai-kit-install)에 따라 `npx motion-ai`로 연결한다. Motion+는 별도 계정 권한이 필요하며 유료 자산·인증정보는 이 저장소에 포함하지 않는다.
+
+## 폴더 구성
+
+| 폴더 | 구성 |
+|---|---|
+| `plugins/friskill` | 기존 스킬 6개, 기존 호출 유지 |
+| `plugins/friskill-motion` | 모션 스킬 16개 + Motiscope 실행 도구 |
+| `plugins/friskill-design` | 디자인·네이티브 UX 스킬 9개 |
+
+[모션 스킬 선택 안내](docs/motion/README.md) · [출처·스크린샷 대응](docs/design/sources.md) · [고정 버전](sources.lock.json)
+
+Claude Code에서는 마켓플레이스 등록 후 필요한 묶음을 설치한다.
+
+```text
+/plugin marketplace add fricom/fri-skill
+/plugin install friskill@friskill
+/plugin install friskill-motion@friskill
+/plugin install friskill-design@friskill
+```
+
+Codex에서는 `$animate`, `$motion`, `$motiscope-analyze`처럼 사용하며, 자연어 요청에 맞는 스킬도 자동 선택된다. Claude에서 Motiscope를 사용해도 CLI는 위 Python 설치 스크립트로 설치해야 한다.
+
+## 기존 스킬 6개
 
 | 스킬 | 하는 일 | 실행 자산 |
 |---|---|---|

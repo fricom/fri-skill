@@ -11,6 +11,20 @@
       "description": "UI/UX 디자인과 프론트엔드 작업을 위한 스킬 묶음. 디자인 스펙 작성, 디자인 토큰 검수(DESIGN.md·Figma SoT 대조), 다이얼로그 모션, 이모지 차단·제거.",
       "version": "0.1.0",
       "category": "design"
+    },
+    {
+      "name": "friskill-motion",
+      "source": "./plugins/friskill-motion",
+      "description": "모션 제작·검수·성능·영상 분석. Emil Kowalski, Motion 공식 스킬, Motiscope와 참고 도구.",
+      "version": "0.2.0",
+      "category": "design"
+    },
+    {
+      "name": "friskill-design",
+      "source": "./plugins/friskill-design",
+      "description": "디자인 엔지니어링, UI 프로토타입, 네이티브 UX와 디자인 레퍼런스 조사.",
+      "version": "0.2.0",
+      "category": "design"
     }
   ]
 }

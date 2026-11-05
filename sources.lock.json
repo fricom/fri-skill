@@ -1,0 +1,23 @@
+{
+  "checked": "2026-11-05",
+  "sources": [
+    {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
+      "license": "MIT"
+    },
+    {
+      "source": "motiondivision/ai-kit",
+      "url": "https://github.com/motiondivision/ai-kit",
+      "commit": "1e424943582cbbdb6e3f410687e39f96451447bb",
+      "license": "MIT"
+    },
+    {
+      "source": "KumarSashank/motiscope",
+      "url": "https://github.com/KumarSashank/motiscope",
+      "commit": "c0ce3ddedfbe59f445b74372a064e908587a648a",
+      "license": "MIT"
+    }
+  ]
+}
