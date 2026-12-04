@@ -1,8 +1,0 @@
-{
-  "name": "friskill-motion",
-  "version": "0.2.0",
-  "description": "모션 제작·검수·성능·영상 분석. Emil Kowalski, Motion 공식 스킬, Motiscope와 참고 도구.",
-  "author": {
-    "name": "fricom"
-  }
-}

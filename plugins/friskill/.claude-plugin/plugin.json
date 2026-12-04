@@ -1,7 +1,7 @@
 {
   "name": "friskill",
-  "version": "0.1.0",
-  "description": "UI/UX 디자인과 프론트엔드 작업을 위한 스킬 묶음. 디자인 스펙 작성, 디자인 토큰 검수(DESIGN.md·Figma SoT 대조), 다이얼로그 모션, 이모지 차단·제거를 다룬다. 절차보다 판단 기준과 함정에 무게를 둔다.",
+  "version": "0.2.0",
+  "description": "UI/UX 디자인과 프론트엔드 작업을 위한 스킬 묶음. 디자인 스펙 작성, 디자인 토큰 검수(DESIGN.md·Figma SoT 대조), 다이얼로그 모션, 이모지 차단·제거, 디자인 레퍼런스 조사, 쇼케이스 모션, Originkit 컴포넌트 통합. 절차보다 판단 기준과 함정에 무게를 둔다.",
   "author": {
     "name": "60hertz",
     "email": "xems_ai@60hz.io"
