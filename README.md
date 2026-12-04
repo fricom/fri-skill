@@ -84,6 +84,89 @@ Codex에서는 `$animate`, `$motion`, `$motiscope-analyze`처럼 사용하며, �
 
 슬래시 없이 자연어로도 시동된다. 각 `SKILL.md` 의 `description` 에 트리거 문구가 들어 있다 — "토큰 검수해줘", "모달 애니메이션", "이모티콘" 등.
 
+## 함께 쓰는 외부 스킬·플러그인
+
+friskill과 같이 쓰는 남의 스킬은 사본을 두지 않고 출처와 설치 명령만 적는다. 새 PC에서는 아래를 위에서부터 실행하면 같은 환경이 된다. 업데이트는 맨 아래 명령으로 한 번에 받는다.
+
+### 스킬 (`npx skills`)
+
+| 스킬 | 출처 |
+|---|---|
+| `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
+| `frontend-design` `docx` `pdf` `xlsx` | [anthropics/skills](https://github.com/anthropics/skills) |
+| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| `extract-design-system` | [arvindrk/extract-design-system](https://github.com/arvindrk/extract-design-system) |
+| `accessibility` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) |
+| `animate` `prototype` `apple-design` `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
+| `hyperframes` `hyperframes-cli` `hyperframes-registry` `figma` `media-use` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| `computer-use` `orchestration` | [stablyai/orca](https://github.com/stablyai/orca) |
+| `higgsfield-*` 8종 | [higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) |
+| `threejs-performance` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) |
+
+```sh
+npx skills add vercel-labs/skills -g -y -s find-skills
+npx skills add anthropics/skills -g -y -s frontend-design docx pdf xlsx
+npx skills add vercel-labs/agent-skills -g -y -s web-design-guidelines
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill -g -y -s ui-ux-pro-max
+npx skills add arvindrk/extract-design-system -g -y -s extract-design-system
+npx skills add addyosmani/web-quality-skills -g -y -s accessibility
+npx skills add emilkowalski/skills -g -y -s animate prototype apple-design review-animations
+npx skills add heygen-com/hyperframes -g -y -s hyperframes hyperframes-cli hyperframes-registry figma media-use
+npx skills add stablyai/orca -g -y -s computer-use orchestration
+npx skills add higgsfield-ai/skills -g -y -s higgsfield-brandkit higgsfield-generate higgsfield-marketplace-cards higgsfield-product-photoshoot higgsfield-soul-id higgsfield-video-explainer higgsfield-websites higgsfield-youtube-thumbnail
+npx skills add CloudAI-X/threejs-skills -g -y -s threejs-performance
+```
+
+### CLI에 딸린 스킬
+
+| 스킬 | 설치 |
+|---|---|
+| `agent-browser` | `npm i -g agent-browser && agent-browser install` — 스킬은 CLI에 포함돼 버전이 함께 간다 |
+| `higgsfield-*` 실행용 CLI | `npm i -g @higgsfield/cli` 후 `higgsfield auth login` |
+
+### 플러그인 (Claude Code 안에서)
+
+```
+/plugin marketplace add Yeachan-Heo/oh-my-claudecode
+/plugin install oh-my-claudecode@omc
+/plugin marketplace add phuryn/pm-skills
+/plugin install pm-toolkit@pm-skills            # pm-* 9종 각각 설치
+/plugin marketplace add guillaumemeyer/watermarks-remover
+/plugin install watermarks-remover@watermarks-remover
+/plugin marketplace add snflkd/fluent-korean
+/plugin install fluent-korean@fluent-korean
+/plugin marketplace add brandonnoh/woojoo-magic
+/plugin install wj-magic@woojoo-magic
+/plugin install skill-creator@claude-plugins-official
+/plugin install vercel@claude-plugins-official
+```
+
+pm-skills 9종: `pm-toolkit` `pm-product-strategy` `pm-product-discovery` `pm-market-research` `pm-data-analytics` `pm-marketing-growth` `pm-go-to-market` `pm-execution` `pm-ai-shipping`.
+
+### 업데이트
+
+```sh
+npx skills update -g -y                 # npx skills로 설치한 스킬 전부
+npm i -g agent-browser@latest @higgsfield/cli@latest
+claude plugin marketplace update        # 마켓플레이스 목록 갱신 후
+claude plugin update <plugin@marketplace>   # 플러그인별로
+```
+
+### 출처에서 사라진 스킬 (`vendor/`)
+
+원 저장소에서 삭제돼 다시 설치할 수 없는 스킬만 사본을 둔다. 원본 라이선스를 같은 폴더에 함께 둔다.
+
+| 스킬 | 원 출처 | 비고 |
+|---|---|---|
+| `brandkit` | Leonxlnx/taste-skill (MIT), 2026-10-19 원본에서 삭제 | 브랜드 시안 보드용 프롬프트 스킬 |
+
+```sh
+ln -s ~/projects/Skills/fri-skill/vendor/brandkit ~/.claude/skills/brandkit
+```
+
+이 폴더는 friskill 플러그인에 포함되지 않는다. 위 링크로 따로 연결한다.
+
 ## 설계 원칙
 
 - **자동 커밋하지 않는다.** 변경 요약을 보고하고 확인을 받는다.
